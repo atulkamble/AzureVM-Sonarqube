@@ -15,14 +15,6 @@ Built by **SonarSource**, SonarQube works with:
 
 ---
 
-## 🏗️ SonarQube Architecture (High-Level)
-
-![Image](https://scm.thm.de/sonar/images/embed-doc/images/architecture-integrate.png)
-
-![Image](https://blogs.perficient.com/files/Components-of-SonarQube-640x312.png)
-
-![Image](https://www.mytechramblings.com/img/sonarqube-dev-cycle.png)
-
 ### Components
 
 | Component                 | Purpose             |

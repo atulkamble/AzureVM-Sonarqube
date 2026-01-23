@@ -327,3 +327,308 @@ sonar-scanner
 * PostgreSQL is **recommended for prod**
 
 ---
+
+Perfect — this is the **production-ready SonarQube + Jenkins setup on Azure VM (Ubuntu)** that you can **teach, demo, and use in real CI/CD** 🚀
+I’ll keep it **hands-on + interview-aligned**.
+
+---
+
+## 🧩 What We Are Building (Flow)
+
+![Image](https://miro.medium.com/1%2AzHsL_sfojiRMgp_UZONu2A.png)
+
+![Image](https://miro.medium.com/0%2AuwMKT_XpzTwOAXxm.png)
+
+![Image](https://media.licdn.com/dms/image/v2/D4D12AQEzLwB3R3_bOA/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1692986977768?e=2147483647\&t=mmymJIc71EpkVTdVyPXNC3Vb1gdvVeeU7jRkHGB9Vg0\&v=beta)
+
+**Flow**
+
+```
+Developer → Git Commit
+        ↓
+     Jenkins
+        ↓
+  SonarQube Scan
+        ↓
+  Quality Gate
+   ✔ / ❌
+        ↓
+ Build / Stop
+```
+
+---
+
+## 🧠 Tools Involved
+
+* **Jenkins** → CI/CD Orchestrator
+* **SonarQube** → Code Quality & Security
+
+---
+
+## ☁️ Azure VM Setup (Quick Checklist)
+
+| Item         | Value                            |
+| ------------ | -------------------------------- |
+| OS           | Ubuntu 20.04 / 22.04             |
+| VM Size      | **Standard_B2s / B4ms**          |
+| Ports        | 8080 (Jenkins), 9000 (SonarQube) |
+| Java         | OpenJDK 17                       |
+| Jenkins User | jenkins                          |
+
+> ✅ Jenkins & SonarQube can run on **same VM** for labs
+> ❌ For production → **separate VMs**
+
+---
+
+# 🔹 PART 1: Jenkins Installation on Azure VM
+
+### 1️⃣ Install Java 17
+
+```bash
+sudo apt update
+sudo apt install openjdk-17-jdk -y
+java -version
+```
+
+---
+
+### 2️⃣ Install Jenkins
+
+```bash
+curl -fsSL https://pkg.jenkins.io/debian-stable/jenkins.io.key | sudo tee \
+/usr/share/keyrings/jenkins-keyring.asc > /dev/null
+
+echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \
+https://pkg.jenkins.io/debian-stable binary/ | sudo tee \
+/etc/apt/sources.list.d/jenkins.list > /dev/null
+
+sudo apt update
+sudo apt install jenkins -y
+```
+
+```bash
+sudo systemctl start jenkins
+sudo systemctl enable jenkins
+sudo systemctl status jenkins
+```
+
+### 3️⃣ Access Jenkins
+
+```
+http://<Azure_VM_Public_IP>:8080
+```
+
+```bash
+sudo cat /var/lib/jenkins/secrets/initialAdminPassword
+```
+
+---
+
+## 🔹 PART 2: SonarQube Prerequisite (Assumed Installed)
+
+✔️ SonarQube running at:
+
+```
+http://<Azure_VM_Public_IP>:9000
+```
+
+✔️ Token created:
+
+```
+SonarQube → My Account → Security → Generate Token
+```
+
+---
+
+## 🔹 PART 3: Jenkins ↔ SonarQube Integration
+
+### 1️⃣ Install Required Jenkins Plugins
+
+**Manage Jenkins → Plugins → Install**
+
+* ✅ SonarQube Scanner
+* ✅ Pipeline
+* ✅ Git
+
+Restart Jenkins 🔄
+
+---
+
+### 2️⃣ Configure SonarQube Server in Jenkins
+
+**Manage Jenkins → System → SonarQube servers**
+
+| Field      | Value                   |
+| ---------- | ----------------------- |
+| Name       | SonarQube               |
+| Server URL | `http://localhost:9000` |
+| Token      | SonarQube Token         |
+
+✔️ Check **“Environment variables”**
+
+---
+
+### 3️⃣ Configure Sonar Scanner Tool
+
+**Manage Jenkins → Tools → SonarQube Scanner**
+
+| Field                 | Value        |
+| --------------------- | ------------ |
+| Name                  | SonarScanner |
+| Install Automatically | ✅            |
+
+---
+
+## 🔹 PART 4: Jenkins User Permissions (CRITICAL)
+
+```bash
+sudo usermod -aG sudo jenkins
+sudo usermod -aG sonarqube jenkins
+sudo systemctl restart jenkins
+```
+
+---
+
+## 🔹 PART 5: Sample Git Project (Python)
+
+```bash
+mkdir sonar-python-demo
+cd sonar-python-demo
+```
+
+```python
+# app.py
+def add(a,b):
+    return a+b
+```
+
+```ini
+# sonar-project.properties
+sonar.projectKey=python-jenkins
+sonar.projectName=Python Jenkins Sonar
+sonar.sources=.
+sonar.language=py
+sonar.sourceEncoding=UTF-8
+```
+
+Push this to GitHub repo ✅
+
+---
+
+## 🔹 PART 6: Jenkins Freestyle Job (Beginner-Friendly)
+
+### Job → **Freestyle Project**
+
+**Source Code Management**
+
+* Git Repo URL
+
+**Build Steps → Execute SonarQube Scanner**
+
+```
+SonarScanner
+```
+
+Save → Build Now 🚀
+
+✔️ Result visible in SonarQube Dashboard
+
+---
+
+## 🔹 PART 7: Jenkins Pipeline (REAL-WORLD)
+
+### Jenkinsfile
+
+```groovy
+pipeline {
+    agent any
+
+    tools {
+        sonarScanner 'SonarScanner'
+    }
+
+    environment {
+        SONAR_HOST_URL = 'http://localhost:9000'
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/your-repo/sonar-python-demo.git'
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    sh '''
+                    sonar-scanner \
+                    -Dsonar.projectKey=python-jenkins \
+                    -Dsonar.sources=. \
+                    -Dsonar.host.url=$SONAR_HOST_URL
+                    '''
+                }
+            }
+        }
+
+        stage('Quality Gate') {
+            steps {
+                timeout(time: 1, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+        }
+    }
+}
+```
+
+✔️ Pipeline **fails automatically** if Quality Gate ❌
+
+---
+
+## 🚦 Quality Gate Explained (Interview GOLD)
+
+| Gate                | Purpose         |
+| ------------------- | --------------- |
+| Bugs = 0            | Stability       |
+| Vulnerabilities = 0 | Security        |
+| Code Smells         | Maintainability |
+| Coverage ≥ 80%      | Test quality    |
+
+💡 **waitForQualityGate** = Production blocker
+
+---
+
+## 🔐 Best Practices (Production)
+
+* Store Sonar token in **Jenkins Credentials**
+* Separate SonarQube & Jenkins VMs
+* Restrict ports via **Azure NSG**
+* PostgreSQL DB for SonarQube
+* Use Webhooks for fast Quality Gate response
+
+---
+
+## ❌ Common Errors & Fixes
+
+| Issue                     | Fix                 |
+| ------------------------- | ------------------- |
+| `sonar-scanner not found` | Configure Tools     |
+| Quality gate stuck        | Add webhook         |
+| Permission denied         | Jenkins user access |
+| Port blocked              | Azure NSG rule      |
+
+---
+
+## 🎯 Interview One-Liners
+
+* SonarQube performs **static analysis**
+* Jenkins enforces **quality gates**
+* Pipeline fails before deployment
+* Scanner runs **on Jenkins node**
+* Tokens replace passwords
+
+---
+
+

@@ -320,20 +320,10 @@ sonar-scanner
 
 ---
 
-Perfect — this is the **production-ready SonarQube + Jenkins setup on Azure VM (Ubuntu)** that you can **teach, demo, and use in real CI/CD** 🚀
-I’ll keep it **hands-on + interview-aligned**.
-
+**SonarQube + Jenkins setup on Azure VM (Ubuntu)** that you can **teach, demo, and use in real CI/CD** 🚀
 ---
 
 ## 🧩 What We Are Building (Flow)
-
-![Image](https://miro.medium.com/1%2AzHsL_sfojiRMgp_UZONu2A.png)
-
-![Image](https://miro.medium.com/0%2AuwMKT_XpzTwOAXxm.png)
-
-![Image](https://media.licdn.com/dms/image/v2/D4D12AQEzLwB3R3_bOA/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1692986977768?e=2147483647\&t=mmymJIc71EpkVTdVyPXNC3Vb1gdvVeeU7jRkHGB9Vg0\&v=beta)
-
-**Flow**
 
 ```
 Developer → Git Commit

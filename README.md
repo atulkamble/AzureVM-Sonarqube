@@ -51,10 +51,10 @@ sudo apt install zip tree -y
 
 ---
 
-### 2️⃣ Install Java 21 (Mandatory)
+### 2️⃣ Install Java 17 (Mandatory)
 
 ```bash
-sudo apt install openjdk-21-jdk -y
+sudo apt install openjdk-17-jdk -y
 java -version
 ```
 
@@ -121,6 +121,10 @@ psql
 CREATE DATABASE sonarqube;
 CREATE USER sonar WITH ENCRYPTED PASSWORD 'sonar@123';
 GRANT ALL PRIVILEGES ON DATABASE sonarqube TO sonar;
+ALTER DATABASE sonarqube OWNER TO sonar;
+ALTER SCHEMA public OWNER TO sonar;
+GRANT ALL PRIVILEGES ON DATABASE sonarqube TO sonar;
+GRANT ALL ON SCHEMA public TO sonar;
 \q
 exit
 ```
@@ -185,6 +189,13 @@ sudo systemctl start sonarqube
 sudo systemctl status sonarqube
 ```
 
+```
+sudo ss -lntp | grep 9000
+```
+OR
+```
+curl -I http://localhost:9000
+```
 ---
 
 ### 9️⃣ Access UI

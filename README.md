@@ -49,6 +49,19 @@ sudo apt update && sudo apt upgrade -y
 sudo apt install zip tree -y
 ```
 
+## Sonar Scanner on Ubuntu
+# sonar scanner installation & configuration 
+```
+cd /opt
+sudo wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-8.1.0.6389.zip
+sudo unzip sonar-scanner-cli-8.1.0.6389.zip
+sudo mv sonar-scanner-8.1.0.6389/ sonar-scanner
+echo 'export PATH=$PATH:/opt/sonar-scanner/bin' | sudo tee /etc/profile.d/sonar-scanner.sh 
+source /etc/profile.d/sonar-scanner.sh
+sonar-scanner -h
+sonar-scanner -v
+```
+
 ---
 
 ### 2️⃣ Install Java 17 (Mandatory)

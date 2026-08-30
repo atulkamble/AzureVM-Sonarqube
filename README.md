@@ -46,11 +46,12 @@ Built by **SonarSource**, SonarQube works with:
 
 ```bash
 sudo apt update && sudo apt upgrade -y
+sudo apt install zip tree -y
 ```
 
 ---
 
-### 2️⃣ Install Java 17 (Mandatory)
+### 2️⃣ Install Java 21 (Mandatory)
 
 ```bash
 sudo apt install openjdk-21-jdk -y
@@ -132,7 +133,7 @@ exit
 cd /opt
 sudo wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-9.9.3.79811.zip
 sudo unzip sonarqube-9.9.3.79811.zip
-sudo mv sonarqube-* sonarqube
+sudo mv sonarqube-9.9.3.79811 sonarqube
 sudo chown -R sonarqube:sonarqube /opt/sonarqube
 ```
 

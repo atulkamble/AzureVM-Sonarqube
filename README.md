@@ -53,7 +53,7 @@ sudo apt update && sudo apt upgrade -y
 ### 2️⃣ Install Java 17 (Mandatory)
 
 ```bash
-sudo apt install openjdk-17-jdk -y
+sudo apt install openjdk-21-jdk -y
 java -version
 ```
 

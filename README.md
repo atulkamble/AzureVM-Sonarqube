@@ -48,6 +48,14 @@ Built by **SonarSource**, SonarQube works with:
 sudo apt update && sudo apt upgrade -y
 sudo apt install zip tree -y
 ```
+### 2️⃣ Install Java 17 (Mandatory)
+
+```bash
+sudo apt install openjdk-17-jdk -y
+java -version
+```
+
+✔️ SonarQube **will NOT start** with Java 8 or 11
 
 ## Sonar Scanner on Ubuntu
 # sonar scanner installation & configuration 
@@ -61,17 +69,6 @@ source /etc/profile.d/sonar-scanner.sh
 sonar-scanner -h
 sonar-scanner -v
 ```
-
----
-
-### 2️⃣ Install Java 17 (Mandatory)
-
-```bash
-sudo apt install openjdk-17-jdk -y
-java -version
-```
-
-✔️ SonarQube **will NOT start** with Java 8 or 11
 
 ---
 

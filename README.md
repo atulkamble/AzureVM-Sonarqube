@@ -144,6 +144,19 @@ exit
 ### 6️⃣ Download & Setup SonarQube
 
 ```bash
+cd /opt
+version=26.12.0.136340
+zip="sonarqube-${version}.zip"
+
+sudo curl -fL -o "$zip" "https://binaries.sonarsource.com/Distribution/sonarqube/$zip" &&
+  sudo unzip -tq "$zip" &&
+  sudo unzip -q "$zip" &&
+  sudo mv -T "sonarqube-${version}" sonarqube &&
+  (id sonarqube >/dev/null 2>&1 || sudo useradd --system --user-group sonarqube) &&
+  sudo chown -R sonarqube:sonarqube /opt/sonarqube
+```
+
+```bash
 sudo wget -O sonarqube-9.9.3.79811.zip \
   https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-9.9.3.79811.zip &&
   sudo unzip -q sonarqube-9.9.3.79811.zip &&

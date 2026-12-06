@@ -51,8 +51,11 @@ sudo apt install zip tree -y
 ### 2️⃣ Install Java 17 (Mandatory)
 
 ```bash
-sudo apt install openjdk-17-jdk -y
+sudo apt install -y openjdk-25-jdk wget unzip
 java -version
+javac -version
+sudo update-alternatives --config java
+sudo update-alternatives --config javac
 ```
 
 ✔️ SonarQube **will NOT start** with Java 8 or 11
